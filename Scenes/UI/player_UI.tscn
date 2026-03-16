@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://rmrh2cq3mehj"]
+
+[ext_resource type="FontFile" uid="uid://dqhjga1speloc" path="res://Assets/Fonts/PixelatedEleganceRegular-ovyAA.ttf" id="1_5fo5p"]
+[ext_resource type="Texture2D" uid="uid://c5q01iwody3lo" path="res://Assets/Sprites/Knapsack.png" id="2_ra2jg"]
+
+[node name="PlayerUi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+offset_right = 235.0
+offset_bottom = 88.0
+
+[node name="value_displayer" type="Label" parent="VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5fo5p")
+theme_override_font_sizes/font_size = 46
+text = "Value: "
+
+[node name="weight_displayer" type="Label" parent="VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5fo5p")
+theme_override_font_sizes/font_size = 46
+text = "Weight:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("2_ra2jg")
+
+[node name="bag_value" type="Label" parent="HBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5fo5p")
+theme_override_font_sizes/font_size = 16
+text = "$0"

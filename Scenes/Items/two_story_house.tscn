@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cv1ck3pixh7e5"]
+
+[ext_resource type="PackedScene" uid="uid://dkhpwcfetf8hj" path="res://Scenes/Items/item.tscn" id="1_22f04"]
+[ext_resource type="Script" uid="uid://o4nrojjske7g" path="res://Scripts/Items/two_story_house.gd" id="2_3828u"]
+
+[node name="two_story_house" instance=ExtResource("1_22f04")]
+script = ExtResource("2_3828u")

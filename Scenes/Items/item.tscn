@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkhpwcfetf8hj"]
+
+[ext_resource type="Script" uid="uid://babditbnstofk" path="res://Scripts/Items/item.gd" id="1_nd5d4"]
+[ext_resource type="FontFile" uid="uid://dqhjga1speloc" path="res://Assets/Fonts/PixelatedEleganceRegular-ovyAA.ttf" id="2_nnyoo"]
+[ext_resource type="Texture2D" uid="uid://b2svuvia2274i" path="res://Assets/Sprites/Basic_House_Sprite.png" id="3_nnyoo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tl4p"]
+radius = 43.0116
+
+[node name="Item" type="Node2D"]
+script = ExtResource("1_nd5d4")
+
+[node name="name_panel" type="Panel" parent="."]
+visible = false
+offset_left = -46.0
+offset_top = -65.0
+offset_right = 44.0
+offset_bottom = -46.0
+
+[node name="name_displayer" type="Label" parent="name_panel"]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -7.5
+offset_right = 0.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_nnyoo")
+theme_override_font_sizes/font_size = 16
+
+[node name="item_sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4.76837e-07, -3)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_nnyoo")
+
+[node name="stat_displayer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 48.0
+offset_right = 37.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="value_displayer" type="Label" parent="stat_displayer"]
+visible = false
+texture_repeat = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nnyoo")
+theme_override_font_sizes/font_size = 16
+
+[node name="weight_displayer" type="Label" parent="stat_displayer"]
+visible = false
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nnyoo")
+theme_override_font_sizes/font_size = 16
+
+[node name="security_displayer" type="Label" parent="stat_displayer"]
+visible = false
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nnyoo")
+theme_override_font_sizes/font_size = 16
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_7tl4p")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

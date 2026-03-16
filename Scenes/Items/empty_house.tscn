@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://dd4alwlnjc4dt"]
+
+[ext_resource type="PackedScene" uid="uid://dkhpwcfetf8hj" path="res://Scenes/Items/item.tscn" id="1_kfab6"]
+[ext_resource type="Texture2D" uid="uid://71ancui723ch" path="res://Assets/Sprites/Empty_House.png" id="2_8036u"]
+[ext_resource type="Script" uid="uid://o6ctfnbg5iop" path="res://Scripts/Items/empty_house.gd" id="2_g0am4"]
+
+[node name="Empty_House" instance=ExtResource("1_kfab6")]
+script = ExtResource("2_g0am4")
+
+[node name="item_sprite" parent="." index="1"]
+texture = ExtResource("2_8036u")

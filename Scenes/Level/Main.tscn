@@ -1,0 +1,40 @@
+[gd_scene load_steps=8 format=3 uid="uid://dwofp302i6biu"]
+
+[ext_resource type="Script" uid="uid://dscdp4mwdio48" path="res://Scripts/Level/main.gd" id="1_6lraq"]
+[ext_resource type="Texture2D" uid="uid://cr1ilima6h8jf" path="res://Assets/Sprites/Night_Background.png" id="2_4jgsg"]
+[ext_resource type="PackedScene" uid="uid://1q51v7i11rny" path="res://Scenes/Level/homes.tscn" id="3_fbwek"]
+[ext_resource type="PackedScene" uid="uid://rmrh2cq3mehj" path="res://Scenes/UI/player_UI.tscn" id="3_gyfwi"]
+[ext_resource type="PackedScene" uid="uid://be5pmerme4ir0" path="res://Scenes/Items/moon.tscn" id="6_pcup4"]
+[ext_resource type="AudioStream" uid="uid://cl3vck2l8s0hd" path="res://Assets/Sounds/dragon-studio-clock-ticking-sfx-467486.mp3" id="6_pyks1"]
+[ext_resource type="AudioStream" uid="uid://c0n3mil7grp5x" path="res://Assets/Sounds/mubeenstudio-money-counting-machine-sfx-406495.mp3" id="7_pyks1"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_6lraq")
+
+[node name="Night_Sky" type="TextureRect" parent="."]
+modulate = Color(0.291693, 0.321391, 0.707834, 1)
+offset_right = 1149.0
+offset_bottom = 645.0
+texture = ExtResource("2_4jgsg")
+
+[node name="Moon" parent="." instance=ExtResource("6_pcup4")]
+position = Vector2(576, -45)
+scale = Vector2(3.5, 3.5)
+
+[node name="PlayerUi" parent="." instance=ExtResource("3_gyfwi")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Homes" parent="." instance=ExtResource("3_fbwek")]
+position = Vector2(0, 36)
+
+[node name="tick_tocks" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_pyks1")
+
+[node name="money_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_pyks1")

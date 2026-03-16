@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3wfdbp6jxdul"]
+
+[ext_resource type="Shader" uid="uid://eyr46243qd6r" path="res://Shaders/circle_transition.gdshader" id="1_6i7yr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ax8d2"]
+shader = ExtResource("1_6i7yr")
+shader_parameter/_CirclePosition = Vector2(0.5, 0.7)
+shader_parameter/_Progress = 0.25
+shader_parameter/_Smoothness = 0.03
+shader_parameter/_Background = Color(0, 0, 0, 1)
+
+[node name="Cover" type="ColorRect"]
+material = SubResource("ShaderMaterial_ax8d2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)

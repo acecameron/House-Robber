@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpm0e1s6nfrys"]
+
+[ext_resource type="FontFile" uid="uid://dqhjga1speloc" path="res://Assets/Fonts/PixelatedEleganceRegular-ovyAA.ttf" id="1_v3au0"]
+[ext_resource type="Script" uid="uid://b28do1oqdsiaj" path="res://Scripts/UI/progress_bar.gd" id="2_0fjus"]
+[ext_resource type="Script" uid="uid://duk2o6tr1d2ts" path="res://Scripts/UI/rob_bar.gd" id="2_u2o4w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0fjus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u2o4w"]
+bg_color = Color(0, 0.803262, 4.23551e-06, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gue02"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7utue"]
+bg_color = Color(0.886233, 0, 0.173817, 1)
+
+[node name="Text_Box" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="weight_displayer" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 332.0
+offset_top = -88.0
+offset_right = -332.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_v3au0")
+theme_override_font_sizes/font_size = 34
+text = "Robbing in progress..."
+
+[node name="rob_bar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.0
+offset_top = -29.0
+offset_right = 228.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_v3au0")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/background = SubResource("StyleBoxFlat_0fjus")
+theme_override_styles/fill = SubResource("StyleBoxFlat_u2o4w")
+script = ExtResource("2_u2o4w")
+
+[node name="escape_bar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = 255.0
+offset_right = 231.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_v3au0")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/background = SubResource("StyleBoxFlat_gue02")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7utue")
+script = ExtResource("2_0fjus")

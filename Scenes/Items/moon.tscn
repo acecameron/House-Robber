@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://be5pmerme4ir0"]
+
+[ext_resource type="Texture2D" uid="uid://k8dgt4p3txlc" path="res://Assets/Sprites/Moon.png" id="1_2xsby"]
+
+[sub_resource type="Gradient" id="Gradient_2xsby"]
+offsets = PackedFloat32Array(0, 0.012987, 0.480519, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0.462291, 0.462291, 0.46229, 1, 0.458405, 0.458405, 0.458405, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oyqkd"]
+gradient = SubResource("Gradient_2xsby")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[node name="Moon" type="Node2D"]
+
+[node name="Moon" type="Sprite2D" parent="."]
+texture = ExtResource("1_2xsby")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 79)
+scale = Vector2(1, 2.90625)
+texture = SubResource("GradientTexture2D_oyqkd")
