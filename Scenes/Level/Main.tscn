@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dwofp302i6biu"]
+[gd_scene load_steps=9 format=3 uid="uid://dwofp302i6biu"]
 
 [ext_resource type="Script" uid="uid://dscdp4mwdio48" path="res://Scripts/Level/main.gd" id="1_6lraq"]
 [ext_resource type="Texture2D" uid="uid://cr1ilima6h8jf" path="res://Assets/Sprites/Night_Background.png" id="2_4jgsg"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://be5pmerme4ir0" path="res://Scenes/Items/moon.tscn" id="6_pcup4"]
 [ext_resource type="AudioStream" uid="uid://cl3vck2l8s0hd" path="res://Assets/Sounds/dragon-studio-clock-ticking-sfx-467486.mp3" id="6_pyks1"]
 [ext_resource type="AudioStream" uid="uid://c0n3mil7grp5x" path="res://Assets/Sounds/mubeenstudio-money-counting-machine-sfx-406495.mp3" id="7_pyks1"]
+[ext_resource type="AudioStream" uid="uid://cvrjrfal5d7r" path="res://Assets/Sounds/freesound_community-concrete-footsteps-2wav-14794.mp3" id="8_c48p2"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_6lraq")
@@ -38,3 +39,6 @@ stream = ExtResource("6_pyks1")
 
 [node name="money_sound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_pyks1")
+
+[node name="steps_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_c48p2")

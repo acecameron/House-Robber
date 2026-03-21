@@ -21,13 +21,13 @@ void fragment()
 	float r = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
 	vec2 position = _CirclePosition * vec2(r, 1.0);
 	vec2 new_uv = SCREEN_UV * vec2(r, 1.0);
-	
+
 	// Most for away corner
 	float far_x = float(_CirclePosition.x < 0.5) * r;
 	float far_y = float(_CirclePosition.y < 0.5);
 	// Maximum distance between circle and corners
 	float r_max = distance(position, vec2(far_x,far_y));
-	
+
 	// Remap
 	float new_progress = r_max * (1.0 - _Progress);
 	float f = mix(new_progress, new_progress + _Smoothness, new_progress);

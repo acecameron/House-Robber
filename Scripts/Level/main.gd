@@ -9,9 +9,10 @@ const HOMES := preload("res://Scenes/Level/homes.tscn")
 const TEXT_BOX := preload("res://Scenes/UI/text_box.tscn")
 
 
-@onready var canvas_layer = $CanvasLayer
-@onready var homes = $Homes
-@onready var sound_player = $tick_tocks
+@onready var canvas_layer := $CanvasLayer
+@onready var homes := $Homes
+@onready var sound_player := $tick_tocks
+@onready var steps_sound := $steps_sound
 
 func _ready() -> void:
 	homes.tutorial()
@@ -27,6 +28,7 @@ func _on_item_selected(weight: int, value: int, security: float, item_name: Stri
 	
 func _start_rob():
 	sound_player.play()
+	steps_sound.play()
 	var text_box = TEXT_BOX.instantiate()
 	canvas_layer.add_child(text_box)
 	
